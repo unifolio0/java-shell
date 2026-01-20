@@ -1,5 +1,11 @@
+import java.util.Scanner;
+
 public class Main {
+
+    private static final Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) throws Exception {
         System.out.print("$ ");
+        String command = scanner.nextLine();
+        System.out.println(command + ": command not found");
     }
 }
