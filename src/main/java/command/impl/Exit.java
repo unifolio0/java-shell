@@ -1,13 +1,13 @@
 package command.impl;
 
-import command.Command;
+import command.InternalCommand;
 
-public class Exit implements Command {
+public class Exit extends InternalCommand {
 
     private static final String NAME = "exit";
 
     @Override
-    public boolean isBuiltin(String command) {
+    public boolean supports(String command) {
         return command.equals(NAME);
     }
 

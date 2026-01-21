@@ -1,14 +1,14 @@
 package command.impl;
 
-import command.Command;
+import command.InternalCommand;
 import java.util.StringTokenizer;
 
-public class Echo implements Command {
+public class Echo extends InternalCommand {
 
     private static final String NAME = "echo";
 
     @Override
-    public boolean isBuiltin(String command) {
+    public boolean supports(String command) {
         return command.equals(NAME);
     }
 
