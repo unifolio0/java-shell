@@ -1,22 +1,24 @@
-package command;
+package shell.command;
 
-import command.impl.Echo;
-import command.impl.Exit;
-import command.impl.Type;
 import java.util.List;
 import java.util.Optional;
+import shell.command.impl.Echo;
+import shell.command.impl.Exit;
+import shell.command.impl.Pwd;
+import shell.command.impl.Type;
 
 public class Commands {
 
     private static final List<Command> commands = List.of(
-            new Type(), new Echo(), new Exit()
+            new Type(), new Echo(), new Exit(), new Pwd()
     );
 
-    private Commands() {}
+    private Commands() {
+    }
 
     public static boolean isCommands(String command) {
         return commands.stream()
-                .anyMatch(c -> c.getName().equals(command));
+                .anyMatch(c -> c.supports(command));
     }
 
     public static Optional<Command> findCommand(String command) {

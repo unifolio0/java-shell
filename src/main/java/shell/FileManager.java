@@ -1,10 +1,11 @@
-package command;
+package shell;
 
 import java.io.File;
 
 public class FileManager {
 
-    private FileManager() {}
+    private FileManager() {
+    }
 
     public static File findFile(String target) {
         String path = System.getenv("PATH");

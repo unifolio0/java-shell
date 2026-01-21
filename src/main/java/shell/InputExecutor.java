@@ -1,11 +1,13 @@
-package command;
+package shell;
 
 import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import shell.command.Command;
+import shell.command.Commands;
 
-public class CommandExecutor {
+public class InputExecutor {
 
     public void excute(String input) {
         if (input == null || input.isEmpty()) {
@@ -26,7 +28,8 @@ public class CommandExecutor {
             try {
                 Process process = pb.start();
                 process.waitFor();
-            } catch (Exception e) {}
+            } catch (Exception e) {
+            }
             return;
         }
         System.out.println(inputs.getFirst() + ": command not found");

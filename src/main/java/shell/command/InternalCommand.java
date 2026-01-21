@@ -1,4 +1,4 @@
-package command;
+package shell.command;
 
 public abstract class InternalCommand implements Command {
 

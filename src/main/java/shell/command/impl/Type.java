@@ -1,13 +1,12 @@
-package command.impl;
+package shell.command.impl;
 
-import command.Command;
-import command.Commands;
-import command.FileManager;
-import command.InternalCommand;
 import java.io.File;
 import java.util.List;
 import java.util.Optional;
-import java.util.StringTokenizer;
+import shell.FileManager;
+import shell.command.Command;
+import shell.command.Commands;
+import shell.command.InternalCommand;
 
 public class Type extends InternalCommand {
 
@@ -35,10 +34,5 @@ public class Type extends InternalCommand {
             return;
         }
         System.out.println(command + " is " + file.getAbsolutePath());
-    }
-
-    @Override
-    public String getName() {
-        return NAME;
     }
 }

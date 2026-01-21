@@ -1,7 +1,7 @@
-package command.impl;
+package shell.command.impl;
 
-import command.InternalCommand;
 import java.util.List;
+import shell.command.InternalCommand;
 
 public class Echo extends InternalCommand {
 
@@ -18,10 +18,5 @@ public class Echo extends InternalCommand {
             System.out.print(inputs.get(i) + " ");
         }
         System.out.println();
-    }
-
-    @Override
-    public String getName() {
-        return NAME;
     }
 }

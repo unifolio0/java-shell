@@ -1,7 +1,7 @@
-package command.impl;
+package shell.command.impl;
 
-import command.InternalCommand;
 import java.util.List;
+import shell.command.InternalCommand;
 
 public class Exit extends InternalCommand {
 
@@ -15,10 +15,5 @@ public class Exit extends InternalCommand {
     @Override
     public void execute(List<String> inputs) {
         System.exit(0);
-    }
-
-    @Override
-    public String getName() {
-        return NAME;
     }
 }
