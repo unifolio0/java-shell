@@ -2,8 +2,10 @@ package command.impl;
 
 import command.Command;
 import command.Commands;
+import command.FileManager;
 import command.InternalCommand;
 import java.io.File;
+import java.util.List;
 import java.util.Optional;
 import java.util.StringTokenizer;
 
@@ -17,10 +19,8 @@ public class Type extends InternalCommand {
     }
 
     @Override
-    public void execute(String input) {
-        StringTokenizer tokenizer = new StringTokenizer(input);
-        tokenizer.nextToken();
-        String command = tokenizer.nextToken();
+    public void execute(List<String> inputs) {
+        String command = inputs.get(1);
         Optional<Command> findCommand = Commands.findCommand(command);
         if (findCommand.isPresent()) {
             Command excuteCommand = findCommand.get();
@@ -29,19 +29,12 @@ public class Type extends InternalCommand {
                 return;
             }
         }
-        String path = System.getenv("PATH");
-        if (path != null) {
-            String[] directories = path.split(File.pathSeparator);
-
-            for (String dir : directories) {
-                File file = new File(dir, command);
-                if (file.exists() && file.canExecute()) {
-                    System.out.println(command + " is " + file.getAbsolutePath());
-                    return;
-                }
-            }
+        File file = FileManager.findFile(command);
+        if (file == null) {
+            System.out.println(command + ": not found");
+            return;
         }
-        System.out.println(command + ": not found");
+        System.out.println(command + " is " + file.getAbsolutePath());
     }
 
     @Override

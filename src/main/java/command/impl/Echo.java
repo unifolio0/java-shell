@@ -1,7 +1,7 @@
 package command.impl;
 
 import command.InternalCommand;
-import java.util.StringTokenizer;
+import java.util.List;
 
 public class Echo extends InternalCommand {
 
@@ -13,11 +13,9 @@ public class Echo extends InternalCommand {
     }
 
     @Override
-    public void execute(String input) {
-        StringTokenizer tokenizer = new StringTokenizer(input);
-        tokenizer.nextToken();
-        while (tokenizer.hasMoreTokens()) {
-            System.out.print(tokenizer.nextToken() + " ");
+    public void execute(List<String> inputs) {
+        for (int i = 1; i < inputs.size(); i++) {
+            System.out.print(inputs.get(i) + " ");
         }
         System.out.println();
     }

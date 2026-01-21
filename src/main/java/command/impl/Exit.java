@@ -1,6 +1,7 @@
 package command.impl;
 
 import command.InternalCommand;
+import java.util.List;
 
 public class Exit extends InternalCommand {
 
@@ -12,7 +13,7 @@ public class Exit extends InternalCommand {
     }
 
     @Override
-    public void execute(String input) {
+    public void execute(List<String> inputs) {
         System.exit(0);
     }
 
