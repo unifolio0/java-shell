@@ -1,6 +1,5 @@
 package shell.command.impl;
 
-import java.nio.file.Paths;
 import java.util.List;
 import shell.command.InternalCommand;
 
@@ -15,7 +14,7 @@ public class Pwd extends InternalCommand {
 
     @Override
     public void execute(List<String> inputs) {
-        String currentDir = Paths.get("").toAbsolutePath().toString();
+        String currentDir = System.getProperty("user.dir");
         System.out.println(currentDir);
     }
 }

@@ -2,6 +2,7 @@ package shell.command;
 
 import java.util.List;
 import java.util.Optional;
+import shell.command.impl.Cd;
 import shell.command.impl.Echo;
 import shell.command.impl.Exit;
 import shell.command.impl.Pwd;
@@ -10,7 +11,7 @@ import shell.command.impl.Type;
 public class Commands {
 
     private static final List<Command> commands = List.of(
-            new Type(), new Echo(), new Exit(), new Pwd()
+            new Type(), new Echo(), new Exit(), new Pwd(), new Cd()
     );
 
     private Commands() {
