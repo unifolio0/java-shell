@@ -18,7 +18,7 @@ public class InputParser {
         boolean insideBackslash = false;
 
         for (char c : input.toCharArray()) {
-            if (c == BACKSLASH && !insideBackslash) {
+            if (c == BACKSLASH && !insideBackslash && !insideSingleQuote && !insideDoubleQuote) {
                 insideBackslash = true;
             } else if (insideBackslash) {
                 currentArg.append(c);
