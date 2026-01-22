@@ -7,6 +7,7 @@ public class InputParser {
 
     private static final char SINGLE_QUOTE = '\'';
     private static final char DOUBLE_QUOTE = '"';
+    private static final char BACKSLASH = '\\';
     private static final char SPACE = ' ';
 
     public static List<String> parse(String input) {
@@ -14,9 +15,15 @@ public class InputParser {
         StringBuilder currentArg = new StringBuilder();
         boolean insideSingleQuote = false;
         boolean insideDoubleQuote = false;
+        boolean insideBackslash = false;
 
         for (char c : input.toCharArray()) {
-            if (c == SINGLE_QUOTE) {
+            if (c == BACKSLASH && !insideBackslash) {
+                insideBackslash = true;
+            } else if (insideBackslash) {
+                currentArg.append(c);
+                insideBackslash = false;
+            } else if (c == SINGLE_QUOTE) {
                 if (insideDoubleQuote) {
                     currentArg.append(c);
                 } else {
