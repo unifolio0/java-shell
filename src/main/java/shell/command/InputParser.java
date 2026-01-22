@@ -17,31 +17,38 @@ public class InputParser {
         boolean insideDoubleQuote = false;
         boolean insideBackslash = false;
 
-        for (char c : input.toCharArray()) {
-            if (c == BACKSLASH && !insideBackslash && !insideSingleQuote && !insideDoubleQuote) {
-                insideBackslash = true;
-            } else if (insideBackslash) {
-                currentArg.append(c);
-                insideBackslash = false;
-            } else if (c == SINGLE_QUOTE) {
+        for (int i = 0; i < input.length(); i++) {
+            if (input.charAt(i) == BACKSLASH && !insideBackslash && !insideSingleQuote) {
                 if (insideDoubleQuote) {
-                    currentArg.append(c);
+                    if (input.charAt(i + 1) != DOUBLE_QUOTE && input.charAt(i + 1) != BACKSLASH) {
+                        currentArg.append(input.charAt(i));
+                    }
+                    insideBackslash = true;
+                } else {
+                    insideBackslash = true;
+                }
+            } else if (insideBackslash) {
+                currentArg.append(input.charAt(i));
+                insideBackslash = false;
+            } else if (input.charAt(i) == SINGLE_QUOTE) {
+                if (insideDoubleQuote) {
+                    currentArg.append(input.charAt(i));
                 } else {
                     insideSingleQuote = !insideSingleQuote;
                 }
-            } else if (c == DOUBLE_QUOTE) {
+            } else if (input.charAt(i) == DOUBLE_QUOTE) {
                 if (insideSingleQuote) {
-                    currentArg.append(c);
+                    currentArg.append(input.charAt(i));
                 } else {
                     insideDoubleQuote = !insideDoubleQuote;
                 }
-            } else if (c == SPACE && !insideSingleQuote && !insideDoubleQuote) {
+            } else if (input.charAt(i) == SPACE && !insideSingleQuote && !insideDoubleQuote) {
                 if (!currentArg.isEmpty()) {
                     args.add(currentArg.toString());
                     currentArg = new StringBuilder();
                 }
             } else {
-                currentArg.append(c);
+                currentArg.append(input.charAt(i));
             }
         }
 
