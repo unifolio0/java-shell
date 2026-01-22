@@ -15,13 +15,24 @@ public class Cd extends InternalCommand {
 
     @Override
     public void execute(List<String> inputs) {
-        String directory = inputs.get(1);
-        File dir = new File(directory);
-
-        if (dir.exists() && dir.isDirectory()) {
-            System.setProperty("user.dir", dir.getAbsolutePath());
-            return;
+        String path = inputs.get(1);
+        File targetDir = getTargetDir(path);
+        try {
+            if (targetDir.exists() && targetDir.isDirectory()) {
+                System.setProperty("user.dir", targetDir.getCanonicalPath());
+                return;
+            }
+            System.out.println("cd: " + path + ": No such file or directory");
+        } catch (Exception e) {
+            System.out.println("cd: " + path + ": No such file or directory");
         }
-        System.out.println("cd: " + directory + ": No such file or directory");
+    }
+
+    private static File getTargetDir(String path) {
+        if (path.startsWith("/")) {
+            return new File(path);
+        }
+        File currentDir = new File(System.getProperty("user.dir"));
+        return new File(currentDir, path);
     }
 }
