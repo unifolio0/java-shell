@@ -23,7 +23,7 @@ public class Cd extends InternalCommand {
                 return;
             }
             System.out.println("cd: " + path + ": No such file or directory");
-        } catch (Exception e) {
+        } catch (Exception _) {
             System.out.println("cd: " + path + ": No such file or directory");
         }
     }
@@ -31,6 +31,9 @@ public class Cd extends InternalCommand {
     private static File getTargetDir(String path) {
         if (path.startsWith("/")) {
             return new File(path);
+        }
+        if (path.startsWith("~")) {
+            return new File(System.getenv("HOME"));
         }
         File currentDir = new File(System.getProperty("user.dir"));
         return new File(currentDir, path);
